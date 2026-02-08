@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR & Leave Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">HR & Leave Management</h1>
+    <nav class="nav">
+      <button type="button" class="nav-btn active" data-page="dashboard">Dashboard</button>
+      <button type="button" class="nav-btn" data-page="employees">Employees</button>
+      <button type="button" class="nav-btn" data-page="leave">Leave</button>
+      <button type="button" class="nav-btn" data-page="policies">Policies</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section id="page-dashboard" class="page active">
+      <h2>Dashboard</h2>
+      <div class="dashboard-cards">
+        <div class="card">
+          <h3>Total Employees</h3>
+          <p id="stat-total-employees" class="stat">0</p>
+        </div>
+        <div class="card">
+          <h3>Onboarding</h3>
+          <p id="stat-onboarding" class="stat">0</p>
+        </div>
+        <div class="card">
+          <h3>Active</h3>
+          <p id="stat-active" class="stat">0</p>
+        </div>
+        <div class="card">
+          <h3>Pending Leave Requests</h3>
+          <p id="stat-pending-leave" class="stat">0</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Recent activity</h3>
+        <ul id="recent-activity" class="activity-list"></ul>
+      </div>
+    </section>
+
+    <section id="page-employees" class="page">
+      <h2>Employee management</h2>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-add-employee">Add employee</button>
+        <select id="filter-status" class="filter-select">
+          <option value="">All statuses</option>
+          <option value="onboarding">Onboarding</option>
+          <option value="active">Active</option>
+          <option value="resigned">Resigned</option>
+          <option value="retired">Retired</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Join date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employee-tbody"></tbody>
+        </table>
+      </div>
+      <div id="employee-form-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3 id="employee-form-title">Add employee</h3>
+          <form id="employee-form">
+            <input type="hidden" id="employee-id">
+            <div class="form-row">
+              <label for="emp-name">Name</label>
+              <input type="text" id="emp-name" required>
+            </div>
+            <div class="form-row">
+              <label for="emp-join-date">Join date</label>
+              <input type="date" id="emp-join-date" required>
+            </div>
+            <div class="form-row">
+              <label for="emp-status">Status</label>
+              <select id="emp-status">
+                <option value="onboarding">Onboarding</option>
+                <option value="active">Active</option>
+                <option value="resigned">Resigned</option>
+                <option value="retired">Retired</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save</button>
+              <button type="button" class="btn btn-secondary" id="btn-cancel-employee">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-leave" class="page">
+      <h2>Leave management</h2>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-apply-leave">Apply leave</button>
+        <select id="leave-employee-select" class="filter-select">
+          <option value="">Select employee</option>
+        </select>
+      </div>
+      <div id="leave-balance-card" class="card">
+        <h3>Leave balance</h3>
+        <div id="leave-balance-content"></div>
+      </div>
+      <div class="card">
+        <h3>Leave history</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Days</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="leave-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="leave-form-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Apply leave</h3>
+          <form id="leave-form">
+            <div class="form-row">
+              <label for="leave-employee">Employee</label>
+              <select id="leave-employee" required></select>
+            </div>
+            <div class="form-row">
+              <label for="leave-type">Leave type</label>
+              <select id="leave-type" required></select>
+            </div>
+            <div class="form-row">
+              <label for="leave-from">From</label>
+              <input type="date" id="leave-from" required>
+            </div>
+            <div class="form-row">
+              <label for="leave-to">To</label>
+              <input type="date" id="leave-to" required>
+            </div>
+            <div class="form-row">
+              <span id="leave-days-preview" class="muted">0 days</span>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit</button>
+              <button type="button" class="btn btn-secondary" id="btn-cancel-leave">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-policies" class="page">
+      <h2>Leave policies & carry forward</h2>
+      <div class="card">
+        <h3>Leave types and annual entitlement</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Days per year</th>
+              <th>Carry forward max</th>
+              <th>Validity (months)</th>
+            </tr>
+          </thead>
+          <tbody id="policies-tbody"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Carry forward rules</h3>
+        <p class="muted">Unused leave is carried forward at year-end. Prorated entitlement is applied for join date. Carry-forward days expire per policy validity.</p>
+        <button type="button" class="btn btn-secondary" id="btn-run-carry-forward">Run carry forward (simulate year-end)</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/leave-calc.js"></script>
+  <script src="js/employees.js"></script>
+  <script src="js/leave.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
